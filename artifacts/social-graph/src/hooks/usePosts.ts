@@ -1,20 +1,42 @@
 import { useState } from "react";
 import { Post, Comment, MOCK_POSTS, MOCK_COMMENTS, MOCK_STORIES, Story } from "@/data/mockData";
 
-// Global mutable state for posts & comments (simulates a store)
-let globalPosts: Post[] = [...MOCK_POSTS];
-let globalComments: Comment[] = [...MOCK_COMMENTS];
+const LS_POSTS_KEY = "sg-posts";
+const LS_COMMENTS_KEY = "sg-comments";
+
+function loadPosts(): Post[] {
+  try {
+    const s = localStorage.getItem(LS_POSTS_KEY);
+    return s ? (JSON.parse(s) as Post[]) : [...MOCK_POSTS];
+  } catch {
+    return [...MOCK_POSTS];
+  }
+}
+
+function loadComments(): Comment[] {
+  try {
+    const s = localStorage.getItem(LS_COMMENTS_KEY);
+    return s ? (JSON.parse(s) as Comment[]) : [...MOCK_COMMENTS];
+  } catch {
+    return [...MOCK_COMMENTS];
+  }
+}
+
+// Global mutable state — shared across all hook instances
+let globalPosts: Post[] = loadPosts();
+let globalComments: Comment[] = loadComments();
 let globalStories: Story[] = [...MOCK_STORIES];
 let subscribers: (() => void)[] = [];
 
 function notifySubscribers() {
   subscribers.forEach((fn) => fn());
+  localStorage.setItem(LS_POSTS_KEY, JSON.stringify(globalPosts));
+  localStorage.setItem(LS_COMMENTS_KEY, JSON.stringify(globalComments));
 }
 
 export function usePosts() {
   const [, forceUpdate] = useState(0);
 
-  // Subscribe to changes
   const rerender = () => forceUpdate((n) => n + 1);
   if (!subscribers.includes(rerender)) {
     subscribers.push(rerender);
@@ -33,6 +55,13 @@ export function usePosts() {
         likesCount: p.isLiked ? p.likesCount - 1 : p.likesCount + 1,
       };
     });
+    notifySubscribers();
+  };
+
+  const toggleBookmark = (postId: string) => {
+    globalPosts = globalPosts.map((p) =>
+      p.id === postId ? { ...p, isBookmarked: !p.isBookmarked } : p
+    );
     notifySubscribers();
   };
 
@@ -61,12 +90,20 @@ export function usePosts() {
       likesCount: 0,
       commentsCount: 0,
       isLiked: false,
+      isBookmarked: false,
       createdAt: new Date().toISOString(),
       tags,
     };
     globalPosts = [newPost, ...globalPosts];
     notifySubscribers();
     return newPost;
+  };
+
+  const editPost = (postId: string, caption: string, tags: string[]) => {
+    globalPosts = globalPosts.map((p) =>
+      p.id === postId ? { ...p, caption, tags } : p
+    );
+    notifySubscribers();
   };
 
   const deletePost = (postId: string) => {
@@ -76,11 +113,9 @@ export function usePosts() {
   };
 
   const getPostById = (postId: string) => posts.find((p) => p.id === postId);
-
   const getPostsByUser = (userId: string) => posts.filter((p) => p.userId === userId);
-
-  const getCommentsByPost = (postId: string) =>
-    comments.filter((c) => c.postId === postId);
+  const getCommentsByPost = (postId: string) => comments.filter((c) => c.postId === postId);
+  const getBookmarkedPosts = () => posts.filter((p) => p.isBookmarked);
 
   const markStorySeen = (storyId: string) => {
     globalStories = globalStories.map((s) =>
@@ -94,12 +129,15 @@ export function usePosts() {
     comments,
     stories,
     toggleLike,
+    toggleBookmark,
     addComment,
     createPost,
+    editPost,
     deletePost,
     getPostById,
     getPostsByUser,
     getCommentsByPost,
+    getBookmarkedPosts,
     markStorySeen,
   };
 }

@@ -1,5 +1,5 @@
-import { createContext, useContext, useState, ReactNode } from "react";
-import { User, DEMO_USER } from "@/data/mockData";
+import { createContext, useContext, useState, ReactNode, useEffect } from "react";
+import { User, DEMO_USER, MOCK_USERS } from "@/data/mockData";
 
 interface AuthContextType {
   currentUser: User | null;
@@ -9,14 +9,33 @@ interface AuthContextType {
   updateUser: (updates: Partial<User>) => void;
 }
 
+const LS_KEY = "sg-current-user";
+
 const AuthContext = createContext<AuthContextType | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const [currentUser, setCurrentUser] = useState<User | null>(() => {
+    try {
+      const stored = localStorage.getItem(LS_KEY);
+      return stored ? (JSON.parse(stored) as User) : null;
+    } catch {
+      return null;
+    }
+  });
+
+  useEffect(() => {
+    if (currentUser) {
+      localStorage.setItem(LS_KEY, JSON.stringify(currentUser));
+    } else {
+      localStorage.removeItem(LS_KEY);
+    }
+  }, [currentUser]);
 
   const login = (username: string) => {
-    // Simulate login — use demo user or create one from username
-    setCurrentUser({ ...DEMO_USER, username: username || DEMO_USER.username });
+    // Look up mock user by username for realistic data, fall back to demo
+    const found = MOCK_USERS.find((u) => u.username === username);
+    const base = found ?? { ...DEMO_USER, username: username || DEMO_USER.username };
+    setCurrentUser({ ...base });
   };
 
   const logout = () => {

@@ -1,0 +1,59 @@
+Upgrade this project into a highly realistic, production-style social media platform demo with modern UI/UX and fully interactive frontend behavior.
+
+Requirements:
+
+Core Features:
+- Modern social media feed similar to Instagram/Threads/LinkedIn
+- Fully responsive design for desktop, tablet, and mobile
+- Realistic authentication UI (Login/Signup/Forgot Password)
+- Persistent mock authentication using localStorage
+- Create/Edit/Delete posts
+- Like, comment, and share functionality
+- Save/bookmark posts
+- User profile page with bio, followers, following, and posts
+- Notifications panel
+- Search users/posts feature
+- Dark mode toggle
+- Realistic loading skeletons and animations
+- Toast notifications for actions
+- Infinite scrolling feed behavior
+- Trending/recommended users section
+
+UI/UX:
+- Premium modern design using Tailwind CSS
+- Smooth animations and hover effects
+- Clean card-based layouts
+- Professional typography and spacing
+- Beautiful navbar/sidebar/mobile navigation
+- Realistic avatars and sample content
+- Attractive gradients and polished components
+
+Technical Requirements:
+- React.js + Tailwind CSS
+- Component-based scalable architecture
+- Reusable UI components
+- Dummy/mock JSON data with realistic users/posts/comments
+- Simulate backend/API behavior using local state
+- Store posts/users/auth state in localStorage
+- Proper folder structure
+- Optimized rendering and clean code
+- Error boundaries and empty states
+
+Additional Features:
+- Image upload preview simulation
+- Story/status section
+- Suggested friends section
+- Online/offline indicators
+- Profile edit modal
+- Comment modal popup
+- Responsive chat UI mockup
+- Mobile-first optimizations
+
+Deployment:
+- Make the project fully deployment-ready
+- Add professional README.md
+- Add comments in important code sections
+- Generate polished sample data for realistic demo experience
+
+Goal:
+Make the application look and behave like a real-world production social media platform suitable for showcasing in a software engineering resume and portfolio.

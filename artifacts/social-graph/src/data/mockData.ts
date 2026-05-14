@@ -11,6 +11,9 @@ export interface User {
   postsCount: number;
   isFollowing: boolean;
   coverUrl: string;
+  isOnline?: boolean;
+  location?: string;
+  website?: string;
 }
 
 export interface Comment {
@@ -30,6 +33,7 @@ export interface Post {
   likesCount: number;
   commentsCount: number;
   isLiked: boolean;
+  isBookmarked: boolean;
   createdAt: string;
   tags: string[];
 }
@@ -51,6 +55,21 @@ export interface Story {
   seen: boolean;
 }
 
+export interface ChatMessage {
+  id: string;
+  senderId: string;
+  text: string;
+  createdAt: string;
+  read: boolean;
+}
+
+export interface Conversation {
+  id: string;
+  userId: string;
+  messages: ChatMessage[];
+  lastMessageAt: string;
+}
+
 export const MOCK_USERS: User[] = [
   {
     id: "u1",
@@ -63,6 +82,9 @@ export const MOCK_USERS: User[] = [
     postsCount: 87,
     isFollowing: false,
     coverUrl: "https://picsum.photos/seed/cover1/1200/400",
+    isOnline: true,
+    location: "San Francisco, CA",
+    website: "alexchen.photo",
   },
   {
     id: "u2",
@@ -75,6 +97,9 @@ export const MOCK_USERS: User[] = [
     postsCount: 214,
     isFollowing: true,
     coverUrl: "https://picsum.photos/seed/cover2/1200/400",
+    isOnline: true,
+    location: "Tokyo, Japan",
+    website: "mayapatel.co",
   },
   {
     id: "u3",
@@ -87,6 +112,9 @@ export const MOCK_USERS: User[] = [
     postsCount: 45,
     isFollowing: true,
     coverUrl: "https://picsum.photos/seed/cover3/1200/400",
+    isOnline: false,
+    location: "Bangalore, India",
+    website: "rohitsingh.dev",
   },
   {
     id: "u4",
@@ -99,6 +127,9 @@ export const MOCK_USERS: User[] = [
     postsCount: 130,
     isFollowing: true,
     coverUrl: "https://picsum.photos/seed/cover4/1200/400",
+    isOnline: true,
+    location: "New York, NY",
+    website: "sarakim.writes",
   },
   {
     id: "u5",
@@ -111,6 +142,8 @@ export const MOCK_USERS: User[] = [
     postsCount: 98,
     isFollowing: false,
     coverUrl: "https://picsum.photos/seed/cover5/1200/400",
+    isOnline: false,
+    location: "Paris, France",
   },
   {
     id: "u6",
@@ -123,6 +156,9 @@ export const MOCK_USERS: User[] = [
     postsCount: 162,
     isFollowing: true,
     coverUrl: "https://picsum.photos/seed/cover6/1200/400",
+    isOnline: true,
+    location: "Lagos, Nigeria",
+    website: "niacreates.design",
   },
   {
     id: "u7",
@@ -135,6 +171,8 @@ export const MOCK_USERS: User[] = [
     postsCount: 73,
     isFollowing: false,
     coverUrl: "https://picsum.photos/seed/cover7/1200/400",
+    isOnline: false,
+    location: "Denver, CO",
   },
 ];
 
@@ -150,6 +188,9 @@ export const DEMO_USER: User = {
   postsCount: 34,
   isFollowing: false,
   coverUrl: "https://picsum.photos/seed/cover0/1200/400",
+  isOnline: true,
+  location: "Austin, TX",
+  website: "jordan.me",
 };
 
 export const MOCK_POSTS: Post[] = [
@@ -161,6 +202,7 @@ export const MOCK_POSTS: Post[] = [
     likesCount: 842,
     commentsCount: 34,
     isLiked: true,
+    isBookmarked: false,
     createdAt: "2026-05-13T07:22:00Z",
     tags: ["travel", "tokyo", "photography"],
   },
@@ -172,6 +214,7 @@ export const MOCK_POSTS: Post[] = [
     likesCount: 1203,
     commentsCount: 57,
     isLiked: false,
+    isBookmarked: true,
     createdAt: "2026-05-13T10:15:00Z",
     tags: ["design", "illustration", "art"],
   },
@@ -183,6 +226,7 @@ export const MOCK_POSTS: Post[] = [
     likesCount: 567,
     commentsCount: 23,
     isLiked: false,
+    isBookmarked: false,
     createdAt: "2026-05-12T15:40:00Z",
     tags: ["writing", "creativity", "mindset"],
   },
@@ -194,6 +238,7 @@ export const MOCK_POSTS: Post[] = [
     likesCount: 389,
     commentsCount: 41,
     isLiked: true,
+    isBookmarked: false,
     createdAt: "2026-05-12T23:10:00Z",
     tags: ["coding", "typescript", "devlife"],
   },
@@ -205,6 +250,7 @@ export const MOCK_POSTS: Post[] = [
     likesCount: 1547,
     commentsCount: 62,
     isLiked: false,
+    isBookmarked: true,
     createdAt: "2026-05-11T18:55:00Z",
     tags: ["photography", "goldenhour", "landscape"],
   },
@@ -216,6 +262,7 @@ export const MOCK_POSTS: Post[] = [
     likesCount: 723,
     commentsCount: 29,
     isLiked: true,
+    isBookmarked: false,
     createdAt: "2026-05-11T12:30:00Z",
     tags: ["film", "bts", "filmmaking"],
   },
@@ -227,6 +274,7 @@ export const MOCK_POSTS: Post[] = [
     likesCount: 2104,
     commentsCount: 89,
     isLiked: false,
+    isBookmarked: false,
     createdAt: "2026-05-10T05:15:00Z",
     tags: ["hiking", "mountains", "adventure"],
   },
@@ -238,6 +286,7 @@ export const MOCK_POSTS: Post[] = [
     likesCount: 934,
     commentsCount: 47,
     isLiked: true,
+    isBookmarked: true,
     createdAt: "2026-05-10T14:20:00Z",
     tags: ["kyoto", "books", "japan"],
   },
@@ -249,6 +298,7 @@ export const MOCK_POSTS: Post[] = [
     likesCount: 678,
     commentsCount: 31,
     isLiked: false,
+    isBookmarked: false,
     createdAt: "2026-05-09T09:45:00Z",
     tags: ["design", "color", "process"],
   },
@@ -260,6 +310,7 @@ export const MOCK_POSTS: Post[] = [
     likesCount: 412,
     commentsCount: 18,
     isLiked: false,
+    isBookmarked: false,
     createdAt: "2026-05-09T08:00:00Z",
     tags: ["writing", "workspace", "morning"],
   },
@@ -271,6 +322,7 @@ export const MOCK_POSTS: Post[] = [
     likesCount: 1820,
     commentsCount: 112,
     isLiked: true,
+    isBookmarked: true,
     createdAt: "2026-05-08T16:30:00Z",
     tags: ["opensource", "github", "dev"],
   },
@@ -282,6 +334,7 @@ export const MOCK_POSTS: Post[] = [
     likesCount: 1102,
     commentsCount: 44,
     isLiked: false,
+    isBookmarked: false,
     createdAt: "2026-05-08T21:00:00Z",
     tags: ["photography", "longexposure", "cityscape"],
   },
@@ -293,6 +346,7 @@ export const MOCK_POSTS: Post[] = [
     likesCount: 588,
     commentsCount: 27,
     isLiked: false,
+    isBookmarked: false,
     createdAt: "2026-05-07T11:00:00Z",
     tags: ["film", "moodboard", "preproduction"],
   },
@@ -304,6 +358,7 @@ export const MOCK_POSTS: Post[] = [
     likesCount: 3201,
     commentsCount: 143,
     isLiked: true,
+    isBookmarked: false,
     createdAt: "2026-05-06T08:30:00Z",
     tags: ["adventure", "nature", "wildswimming"],
   },
@@ -315,6 +370,7 @@ export const MOCK_POSTS: Post[] = [
     likesCount: 1650,
     commentsCount: 78,
     isLiked: false,
+    isBookmarked: true,
     createdAt: "2026-05-05T02:10:00Z",
     tags: ["osaka", "food", "travel"],
   },
@@ -359,4 +415,54 @@ export const MOCK_STORIES: Story[] = [
   { id: "s5", userId: "u7", imageUrl: "https://picsum.photos/seed/story5/400/700", seen: true },
   { id: "s6", userId: "u1", imageUrl: "https://picsum.photos/seed/story6/400/700", seen: false },
   { id: "s7", userId: "u5", imageUrl: "https://picsum.photos/seed/story7/400/700", seen: true },
+];
+
+export const MOCK_CONVERSATIONS: Conversation[] = [
+  {
+    id: "conv1",
+    userId: "u2",
+    lastMessageAt: "2026-05-14T10:30:00Z",
+    messages: [
+      { id: "m1", senderId: "u2", text: "Hey! Loved your latest shot from the bay. The colors were perfect.", createdAt: "2026-05-14T09:10:00Z", read: true },
+      { id: "m2", senderId: "u0", text: "Thank you so much! I was actually worried the exposure was off but turned out great.", createdAt: "2026-05-14T09:15:00Z", read: true },
+      { id: "m3", senderId: "u2", text: "Not at all. Are you heading to Tokyo anytime soon? We should meet up!", createdAt: "2026-05-14T10:30:00Z", read: false },
+    ],
+  },
+  {
+    id: "conv2",
+    userId: "u6",
+    lastMessageAt: "2026-05-13T18:00:00Z",
+    messages: [
+      { id: "m4", senderId: "u6", text: "Nia here! Quick question — what camera do you use for street photography?", createdAt: "2026-05-13T17:00:00Z", read: true },
+      { id: "m5", senderId: "u0", text: "I switch between a Fuji X100V and a Sony A7C. Depends on the shoot!", createdAt: "2026-05-13T17:20:00Z", read: true },
+      { id: "m6", senderId: "u6", text: "Ooh the Fuji X100V is on my wishlist. Good to know!", createdAt: "2026-05-13T18:00:00Z", read: true },
+    ],
+  },
+  {
+    id: "conv3",
+    userId: "u3",
+    lastMessageAt: "2026-05-12T22:00:00Z",
+    messages: [
+      { id: "m7", senderId: "u3", text: "Yo checked your CLI tool — clean API design. How long did it take to build?", createdAt: "2026-05-12T21:00:00Z", read: true },
+      { id: "m8", senderId: "u0", text: "About 3 weekends total! Mostly the docs took forever haha", createdAt: "2026-05-12T21:30:00Z", read: true },
+      { id: "m9", senderId: "u3", text: "Worth it. Getting real traction 🔥", createdAt: "2026-05-12T22:00:00Z", read: true },
+    ],
+  },
+  {
+    id: "conv4",
+    userId: "u4",
+    lastMessageAt: "2026-05-11T14:00:00Z",
+    messages: [
+      { id: "m10", senderId: "u4", text: "Really enjoyed your piece on creative flow. Are you working on anything new?", createdAt: "2026-05-11T13:00:00Z", read: true },
+      { id: "m11", senderId: "u0", text: "Yes! Working on a longer essay about the intersection of tech and creativity.", createdAt: "2026-05-11T14:00:00Z", read: true },
+    ],
+  },
+  {
+    id: "conv5",
+    userId: "u1",
+    lastMessageAt: "2026-05-10T09:00:00Z",
+    messages: [
+      { id: "m12", senderId: "u1", text: "That summit shot you posted was insane. Where was that taken?", createdAt: "2026-05-10T09:00:00Z", read: true },
+    ],
+  },
 ];

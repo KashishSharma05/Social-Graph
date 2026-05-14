@@ -22,8 +22,9 @@ export default function Login() {
     e.preventDefault();
     setLoading(true);
     await new Promise((r) => setTimeout(r, 700));
-    login(username || DEMO_USER.username);
-    toast({ title: "Welcome back!", description: `Logged in as ${username || DEMO_USER.username}` });
+    const u = username.trim() || DEMO_USER.username;
+    login(u);
+    toast({ title: "Welcome back!", description: `Logged in as @${u}` });
     setLocation("/");
     setLoading(false);
   };
@@ -99,7 +100,14 @@ export default function Login() {
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="password">Password</Label>
+              <div className="flex items-center justify-between">
+                <Label htmlFor="password">Password</Label>
+                <Link href="/forgot-password">
+                  <span className="text-xs text-primary hover:underline cursor-pointer font-medium" data-testid="link-forgot-password">
+                    Forgot password?
+                  </span>
+                </Link>
+              </div>
               <div className="relative">
                 <Input
                   id="password"
@@ -131,21 +139,33 @@ export default function Login() {
 
           {/* Quick login */}
           <div className="mt-6">
-            <p className="text-xs text-muted-foreground text-center mb-3">Quick demo login:</p>
+            <div className="relative mb-4">
+              <div className="absolute inset-0 flex items-center">
+                <span className="w-full border-t border-border" />
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-background px-2 text-muted-foreground">Quick demo login</span>
+              </div>
+            </div>
             <div className="grid grid-cols-2 gap-2">
               {MOCK_USERS.slice(0, 4).map((user) => (
                 <button
                   key={user.id}
                   data-testid={`quick-login-${user.username}`}
                   onClick={() => handleQuickLogin(user.username)}
-                  className="flex items-center gap-2 px-3 py-2 rounded-xl border border-border hover:bg-accent hover:border-primary/30 transition-all text-left"
+                  disabled={loading}
+                  className="flex items-center gap-2 px-3 py-2 rounded-xl border border-border hover:bg-accent hover:border-primary/30 transition-all text-left disabled:opacity-50"
                 >
-                  <img
-                    src={user.avatarUrl}
-                    alt={user.name}
-                    className="w-6 h-6 rounded-full object-cover"
-                  />
-                  <span className="text-xs font-medium text-foreground truncate">{user.username}</span>
+                  <div className="relative flex-shrink-0">
+                    <img src={user.avatarUrl} alt={user.name} className="w-7 h-7 rounded-full object-cover" />
+                    {user.isOnline && (
+                      <span className="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-green-500 ring-1 ring-background" />
+                    )}
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-foreground truncate">{user.username}</p>
+                    <p className="text-[10px] text-muted-foreground truncate">{user.name}</p>
+                  </div>
                 </button>
               ))}
             </div>
